@@ -9,5 +9,8 @@
     packages = builtins.mapAttrs (system: pkgs: {
       default = pkgs.callPackage ./package.nix {};
     }) inputs.nixpkgs.legacyPackages;
+    overlays.default = (final: prev: {
+      tangerine-nvim = final.callPackage ./package.nix {};
+    });
   };
 }
